@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>The Thatcher Illusion, Live</title>
+  <meta name="description" content="Turn a live face or a photo upside down and it looks normal. Turn it upright and the flipped eyes and mouth look grotesque.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://storage.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23141210' width='32' height='32'/%3E%3Cellipse cx='16' cy='16' rx='12' ry='7' fill='none' stroke='%23f6f1e8' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ff5c39'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header>
+    <div class="titles">
+      <p class="kicker">PSYCH 30, Stanford</p>
+      <h1>The Thatcher Illusion, Live</h1>
+      <p class="subtitle">Turn it upside down and it looks normal. Turn it upright and it looks grotesque.</p>
+    </div>
+    <div class="seg" role="tablist" aria-label="Image source">
+      <button type="button" id="modeCamera" role="tab" aria-selected="true">Camera</button>
+      <button type="button" id="modeUpload" role="tab" aria-selected="false">Upload</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="frame" id="frame" hidden>
+      <canvas id="view" aria-label="Thatcherized face, rotated 180 degrees"></canvas>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="card">
+        <p class="card-kicker is-loading" id="cardKicker">Loading face tracker</p>
+        <h2 id="cardTitle">Preparing the illusion</h2>
+        <p id="cardBody">The first visit downloads the face model. This usually takes a few seconds.</p>
+        <div class="card-actions" id="cardActions" hidden>
+          <button type="button" class="btn primary" id="startCamera">Start camera</button>
+          <button type="button" class="btn" id="choosePhoto">Upload a photo</button>
+          <button type="button" class="btn" id="useSample" title="Official White House portrait of Barack Obama, public domain">Sample portrait</button>
+        </div>
+      </div>
+    </div>
+    <div class="drop" id="drop" hidden>Drop the photo to thatcherize it</div>
+    <p class="pill" id="pill" hidden>No face detected. Center your face in the frame.</p>
+  </main>
+
+  <section class="dock" id="dock" aria-label="Illusion controls">
+    <div class="angle-block">
+      <p class="angle-num"><span id="angleValue">180</span><span class="unit">°</span></p>
+      <p class="angle-caption">Rotation</p>
+    </div>
+    <div class="controls">
+      <div class="row">
+        <label class="check"><input type="checkbox" id="optEyes" checked> Eyes</label>
+        <label class="check"><input type="checkbox" id="optMouth" checked> Mouth</label>
+        <label class="check"><input type="checkbox" id="optBrows"> Eyebrows</label>
+      </div>
+      <div class="slider-row">
+        <span class="tick">0</span>
+        <input id="angle" type="range" min="0" max="180" step="1" value="180" aria-label="Rotation in degrees" aria-valuemin="0" aria-valuemax="180" aria-valuetext="180 degrees">
+        <span class="tick">180</span>
+      </div>
+      <div class="row">
+        <button type="button" id="btnUpright">Upright</button>
+        <button type="button" id="btnDown" class="is-current">Upside down</button>
+        <button type="button" class="primary" id="btnAnim" aria-pressed="false">Animate</button>
+        <button type="button" id="btnSide" aria-pressed="false">Side by side</button>
+        <p class="status" id="status" role="status">Loading the face tracker...</p>
+      </div>
+      <p class="hint">Space animates. Arrow keys nudge the angle.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made by Shamit Surana for PSYCH 30, Stanford. Face tracking by MediaPipe Face Landmarker. Thompson, P. (1980). Margaret Thatcher: A new illusion. Perception, 9(4), 483-484.</p>
+    <p class="privacy">Your camera and photos never leave your device.</p>
+  </footer>
+
+  <input id="file" type="file" accept="image/*" hidden>
+  <video id="cam" playsinline webkit-playsinline autoplay muted></video>
+  <script type="module" src="app.js"></script>
+  <script>
+    window.setTimeout(function () {
+      if (!window.__thatcher) {
+        var title = document.getElementById("cardTitle");
+        var body = document.getElementById("cardBody");
+        var status = document.getElementById("status");
+        if (title) title.textContent = "The face tracker did not load";
+        if (body) body.textContent = "Check the network connection, then refresh the page.";
+        if (status) status.textContent = "The face tracker failed to load. Check your connection and refresh.";
+      }
+    }, 30000);
+  </script>
+</body>
+</html>
